@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Dashboard | Kairenz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    :root {
+      --bg: #090914;
+      --surface: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f1f0ff;
+      --muted: #9c99bd;
+      --purple: #8b5cf6;
+      --blue: #3b82f6;
+      --danger: #ef4444;
+      --gradient: linear-gradient(135deg, var(--purple), var(--blue));
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px 20px 60px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap; padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 2px;
+      color: #a78bfa; text-transform: uppercase;
+    }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 4px 0; }
+    .sub { color: var(--muted); font-size: 0.9rem; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 10px; font-size: 0.88rem;
+      font-weight: 600; text-decoration: none; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); transition: 0.2s;
+    }
+    .btn:hover { border-color: var(--purple); transform: translateY(-1px); }
+    .btn-primary { background: var(--gradient); border: none; color: #fff; }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.25); border-color: var(--danger); }
+    .alert {
+      margin-top: 20px; padding: 14px 18px; border-radius: 12px;
+      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5; font-size: 0.9rem;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px; margin: 24px 0;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px;
+    }
+    .stat-card span { color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+    .stat-card strong {
+      display: block; font-size: 2rem; font-weight: 800; margin-top: 6px;
+      background: var(--gradient); -webkit-background-clip: text;
+      background-clip: text; color: transparent;
+    }
+    .table-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden;
+    }
+    .table-header {
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .table-header h2 { font-size: 1.05rem; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 540px; }
+    th, td {
+      text-align: left; padding: 14px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.9rem;
+    }
+    th {
+      color: var(--muted); font-size: 0.78rem; text-transform: uppercase;
+      letter-spacing: 1px; background: rgba(255, 255, 255, 0.02);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .mono { font-family: "JetBrains Mono", monospace; font-size: 0.84rem; color: #c4b5fd; }
+    .del-btn {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.1); color: #fca5a5; cursor: pointer;
+      font-size: 0.78rem; font-weight: 600;
+    }
+    .del-btn:hover { background: rgba(239, 68, 68, 0.25); }
+    .footnote { margin-top: 18px; color: var(--muted); font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">KAIRENZ.DEV &bull; PRIVATE CONSOLE</p>
+        <h1>Developer Dashboard</h1>
+        <p class="sub">Authenticated administrator session &bull; Neon PostgreSQL connected</p>
+      </div>
+      <div class="actions">
+        <a href="/" class="btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Site</a>
+        <a href="/admin/export.csv" class="btn btn-primary"><i class="fa-solid fa-download"></i> Export CSV</a>
+        <form method="post" action="/api/logout">
+          <button type="submit" class="btn btn-danger"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
+        </form>
+      </div>
+    </header>
+
+    {% if db_error %}
+      <div class="alert"><i class="fa-solid fa-triangle-exclamation"></i> {{ db_error }}</div>
+    {% endif %}
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>TOTAL ACCESS LOGS</span>
+        <strong>{{ total_visits }}</strong>
+      </div>
+      <div class="stat-card">
+        <span>UNIQUE VISITOR EMAILS</span>
+        <strong>{{ unique_emails }}</strong>
+      </div>
+      <div class="stat-card">
+        <span>DISPLAY LIMIT</span>
+        <strong>Latest 250</strong>
+      </div>
+    </section>
+
+    <section class="table-card">
+      <div class="table-header">
+        <h2>Visitor Access Records</h2>
+        <span class="sub">Sorted newest first</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Visitor Email</th>
+              <th>Timestamp (UTC)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if visitors %}
+              {% for v in visitors %}
+              <tr>
+                <td class="mono">{{ v.id }}</td>
+                <td>{{ v.email }}</td>
+                <td class="mono">{{ v.visited_at }}</td>
+                <td>
+                  <form method="post" action="/api/admin/delete/{{ v.id }}" onsubmit="return confirm('Delete this record?');">
+                    <button type="submit" class="del-btn"><i class="fa-solid fa-trash"></i> Delete</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr>
+                <td colspan="4" style="text-align:center; color: var(--muted); padding: 32px;">
+                  No visitor records logged yet.
+                </td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="footnote">
+      <i class="fa-solid fa-shield-halved"></i> Handle visitor emails responsibly in accordance with privacy best practices.
+    </p>
+  </div>
+</body>
+</html>

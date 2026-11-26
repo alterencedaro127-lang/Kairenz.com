@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Al Terence Daro | Student Developer &amp; Competitive Gamer</title>
+  <meta name="description" content="Official personal portfolio of Al Terence Daro (Kairenz) — aspiring software developer, web creator, and competitive Mobile Legends &amp; CODM player.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Visitor Access Gate -->
+  <div class="visitor-gate" id="visitor-gate" aria-hidden="false">
+    <div class="gate-backdrop"></div>
+    <section class="visitor-gate-card" aria-labelledby="visitor-gate-title">
+      <div class="gate-brand">
+        <span class="brand-badge">AT<span>D</span></span>
+        <span class="gate-status"><span class="status-dot"></span> Online</span>
+      </div>
+      <div class="visitor-gate-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+      <p class="visitor-gate-eyebrow">WELCOME TO KAIRENZ.DEV</p>
+      <h1 id="visitor-gate-title">Enter your email to continue</h1>
+      <p class="visitor-gate-description">
+        Welcome to my personal portfolio. Please enter your email address below to unlock full access.
+      </p>
+      <form id="visitor-email-form" novalidate>
+        <div class="form-group">
+          <label for="visitor-email">Email Address</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-envelope input-icon"></i>
+            <input id="visitor-email" name="email" type="email" placeholder="you@example.com"
+                   autocomplete="email" inputmode="email" required>
+          </div>
+        </div>
+        <label class="visitor-consent">
+          <input id="visitor-consent" type="checkbox" required>
+          <span>I agree that my email address may be stored by the site owner to log portfolio visits.</span>
+        </label>
+        <p class="visitor-gate-message" id="visitor-gate-message" role="status" aria-live="polite"></p>
+        <button class="visitor-gate-submit" id="visitor-gate-submit" type="submit">
+          <span>Unlock Portfolio</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+      <p class="visitor-gate-note">
+        <i class="fa-solid fa-shield-halved"></i> Private &amp; secure. Your email is never displayed publicly.
+      </p>
+    </section>
+  </div>
+
+  <!-- Main Portfolio Content -->
+  <div id="site-content" class="site-content" hidden>
+
+    <header class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="#home" class="brand">AT<span>D</span><small>.dev</small></a>
+        <nav id="nav-menu" class="nav-menu" aria-label="Primary Navigation">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#gaming" class="nav-link">Gaming</a>
+          <a href="#journey" class="nav-link">Tech Stack</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <button id="developer-login-open" class="login-nav-btn" type="button" title="Developer Admin Login">
+            <i class="fa-solid fa-lock"></i>
+            <span>Admin</span>
+          </button>
+          <button id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Switch Theme">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <button id="menu-toggle" class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="home" class="hero">
+        <div class="hero-grid-bg"></div>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="container hero-content reveal">
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            <span>Student Developer &bull; Competitive Gamer</span>
+          </div>
+          <h1>Building clean web experiences &amp; competing as <span class="gradient-text">Kairenz</span></h1>
+          <p class="hero-text">
+            Hi, I'm <strong>Al Terence Daro</strong>. I'm a passionate student exploring full-stack web development, software engineering fundamentals, and competitive mobile esports.
+          </p>
+          <div class="hero-cta">
+            <a href="#about" class="btn btn-primary">
+              <span>Explore Profile</span>
+              <i class="fa-solid fa-arrow-down"></i>
+            </a>
+            <a href="#gaming" class="btn btn-ghost">
+              <i class="fa-solid fa-gamepad"></i>
+              <span>Esports Stats</span>
+            </a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>8+</strong>
+              <span>Languages Explored</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <strong>2x</strong>
+              <span>Intramurals Champion</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <strong>Full-Stack</strong>
+              <span>Flask &amp; Postgres</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">INTRODUCTION</span>
+            <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+          </div>
+          <div class="card profile-card reveal">
+            <div class="profile-media">
+              <div class="img-box avatar" data-label="Al Terence Daro">
+                <img src="/static/images/profile.jpeg" alt="Al Terence Daro portrait">
+              </div>
+              <span class="verified-badge" title="Verified Portfolio"><i class="fa-solid fa-check"></i></span>
+            </div>
+            <div class="profile-details">
+              <div class="profile-top">
+                <h3>Al Terence Daro</h3>
+                <span class="handle-badge">@kairenz</span>
+              </div>
+              <div class="tags">
+                <span class="tag"><i class="fa-solid fa-graduation-cap"></i> Student</span>
+                <span class="tag"><i class="fa-solid fa-code"></i> Web Developer</span>
+                <span class="tag"><i class="fa-solid fa-trophy"></i> Esports Competitor</span>
+              </div>
+              <p class="bio-text">
+                I am a technology-driven student focused on learning modern software development and building responsive, full-stack web applications from scratch. Outside of coding, I compete at high ranks in Mobile Legends: Bang Bang and Call of Duty: Mobile.
+              </p>
+              <div class="interest-bar">
+                <span><i class="fa-solid fa-terminal"></i> Software Engineering</span>
+                <span><i class="fa-solid fa-globe"></i> Full-Stack Web</span>
+                <span><i class="fa-solid fa-crosshairs"></i> Competitive Gaming</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gaming Profiles Section -->
+      <section id="gaming" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">ESPORTS &amp; GAMING</span>
+            <h2 class="section-title">Competitive <span class="gradient-text">Profiles</span></h2>
+            <p class="section-sub">In-game credentials, ranks, and tournament milestones.</p>
+          </div>
+
+          <div class="gaming-stack">
+            <!-- MLBB Card -->
+            <article class="card game-card reveal">
+              <div class="img-box game-img" data-label="MLBB Profile">
+                <img src="/static/images/mlbb.jpg" alt="Mobile Legends profile screenshot">
+              </div>
+              <div class="game-info">
+                <div class="game-header">
+                  <div>
+                    <span class="game-tag">MOBA</span>
+                    <h3>Mobile Legends: Bang Bang</h3>
+                  </div>
+                  <span class="rank-pill"><i class="fa-solid fa-crown"></i> Mythical Immortal</span>
+                </div>
+                <ul class="info-list">
+                  <li><span>In-Game Name</span><strong>Kairenz (In another life)</strong></li>
+                  <li><span>Player ID</span><strong class="mono">875851320 (12475)</strong></li>
+                  <li><span>Highest Rank</span><strong>Mythical Immortal &bull; 136 Stars</strong></li>
+                  <li><span>Achievement</span><strong>School Intramurals Champion 🏆</strong></li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- CODM Card -->
+            <article class="card game-card reveal">
+              <div class="img-box game-img" data-label="CODM Profile">
+                <img src="/static/images/codm.jpg" alt="Call of Duty Mobile profile screenshot">
+              </div>
+              <div class="game-info">
+                <div class="game-header">
+                  <div>
+                    <span class="game-tag">FPS / BATTLE ROYALE</span>
+                    <h3>Call of Duty: Mobile</h3>
+                  </div>
+                  <span class="rank-pill"><i class="fa-solid fa-medal"></i> Legendary</span>
+                </div>
+                <ul class="info-list">
+                  <li><span>In-Game Name</span><strong>SCC Kairenz (Kairenz 404)</strong></li>
+                  <li><span>Player UID</span><strong class="mono">10098567825792</strong></li>
+                  <li><span>Primary Mode</span><strong>Battle Royale (BR)</strong></li>
+                  <li><span>Achievement</span><strong>School Intramurals BR Champion 🏆</strong></li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tech Stack Section -->
+      <section id="journey" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">SKILLS &amp; LEARNING</span>
+            <h2 class="section-title">Programming <span class="gradient-text">Journey</span></h2>
+            <p class="section-sub">Core languages and web technologies I am actively mastering.</p>
+          </div>
+          <div class="grid lang-grid">
+            <div class="card lang-card reveal"><span class="lang-icon">C</span><h4>C</h4><p>Memory &amp; logic basics</p></div>
+            <div class="card lang-card reveal"><span class="lang-icon">C++</span><h4>C++</h4><p>OOP &amp; problem solving</p></div>
+            <div class="card lang-card reveal"><span class="lang-icon">&lt;/&gt;</span><h4>HTML5</h4><p>Semantic structure</p></div>
+            <div class="card lang-card reveal"><span class="lang-icon">{ }</span><h4>CSS3</h4><p>Responsive UI &amp; layout</p></div>
+            <div class="card lang-card reveal"><span class="lang-icon">JS</span><h4>JavaScript</h4><p>Interactive frontends</p></div>
+            <div class="card lang-card reveal"><span class="lang-icon">Py</span><h4>Python</h4><p>Flask backends &amp; APIs</p></div>
+            <div class="card lang-card reveal"><span class="lang-icon">Jv</span><h4>Java</h4><p>Object-oriented design</p></div>
+            <div class="card lang-card reveal"><span class="lang-icon">SQL</span><h4>PostgreSQL</h4><p>Cloud relational data</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Architecture Section -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="card featured-project reveal">
+            <div class="featured-content">
+              <span class="section-kicker">FEATURED BUILD</span>
+              <h2>Kairenz Full-Stack Portfolio</h2>
+              <p>
+                Designed and engineered as my flagship personal web application. Powered by a responsive HTML/CSS/JS frontend, a Python Flask REST API deployed on Vercel Serverless Functions, and persistent cloud storage with Neon PostgreSQL.
+              </p>
+              <div class="tags">
+                <span class="tag">HTML5 &amp; CSS3</span>
+                <span class="tag">Vanilla JavaScript</span>
+                <span class="tag">Python Flask</span>
+                <span class="tag">Neon PostgreSQL</span>
+                <span class="tag">Vercel Cloud</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Social & Creator Section -->
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">CONNECT</span>
+            <h2 class="section-title">Socials &amp; <span class="gradient-text">Channels</span></h2>
+            <p class="section-sub">Follow my coding updates, gaming highlights, and content.</p>
+          </div>
+
+          <div class="card creator-banner reveal">
+            <div class="img-box avatar avatar-sm" data-label="TikTok">
+              <img src="/static/images/tiktok.jpg" alt="TikTok avatar">
+            </div>
+            <div class="creator-info">
+              <h3>@al_terence</h3>
+              <p>Gaming highlights, clutch clips, and behind-the-scenes updates on TikTok.</p>
+            </div>
+            <a href="https://www.tiktok.com/@al_terence" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-tiktok"></i> Follow on TikTok
+            </a>
+          </div>
+
+          <div class="grid social-grid">
+            <a class="card social-card reveal" href="https://www.tiktok.com/@al_terence" target="_blank" rel="noopener noreferrer">
+              <span class="social-icon tiktok"><i class="fa-brands fa-tiktok"></i></span>
+              <h4>TikTok</h4>
+              <span class="social-handle">@al_terence</span>
+            </a>
+
+            <a class="card social-card reveal" href="https://www.facebook.com/alterence.adolfo.daro.2024" target="_blank" rel="noopener noreferrer">
+              <span class="social-icon facebook"><i class="fa-brands fa-facebook"></i></span>
+              <h4>Facebook</h4>
+              <span class="social-handle">Al Terence Daro</span>
+            </a>
+
+            <a class="card social-card reveal" href="https://www.youtube.com/@kairenzhttps" target="_blank" rel="noopener noreferrer">
+              <span class="social-icon youtube"><i class="fa-brands fa-youtube"></i></span>
+              <h4>YouTube</h4>
+              <span class="social-handle">@kairenzhttps</span>
+            </a>
+
+            <a class="card social-card reveal" href="https://github.com" target="_blank" rel="noopener noreferrer">
+              <span class="social-icon github"><i class="fa-brands fa-github"></i></span>
+              <h4>GitHub</h4>
+              <span class="social-handle">Source &amp; Repos</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p class="footer-brand">AT<span>D</span> &bull; Al Terence Daro</p>
+        <p class="footer-copy">&copy; <span id="year"></span> All rights reserved. Built with Flask, Neon Postgres &amp; Vercel.</p>
+      </div>
+    </footer>
+
+    <button id="back-to-top" class="back-top" aria-label="Back to top" title="Back to top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Developer Login Modal -->
+    <div class="login-overlay" id="developer-login-modal" aria-hidden="true">
+      <section class="login-panel" role="dialog" aria-modal="true" aria-labelledby="login-title">
+        <button class="login-close" id="developer-login-close" type="button" aria-label="Close modal">&times;</button>
+        <div class="login-symbol"><i class="fa-solid fa-shield-halved"></i></div>
+        <p class="login-eyebrow">RESTRICTED ACCESS</p>
+        <h2 id="login-title">Developer Console</h2>
+        <p class="login-description">Sign in with your administrator credentials to view visitor logs.</p>
+
+        <form id="developer-login-form" novalidate>
+          <div class="form-group">
+            <label for="developer-username">Username</label>
+            <input id="developer-username" name="username" type="text"
+                   placeholder="Developer username" autocomplete="username" required>
+          </div>
+
+          <div class="form-group">
+            <label for="developer-password">Password</label>
+            <input id="developer-password" name="password" type="password"
+                   placeholder="Developer password" autocomplete="current-password" required>
+          </div>
+
+          <p class="login-message" id="developer-login-message" role="status" aria-live="polite"></p>
+          <button class="login-submit" id="developer-login-submit" type="submit">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Sign In to Dashboard</span>
+          </button>
+        </form>
+        <p class="login-private-note"><i class="fa-solid fa-lock"></i> Single-admin authentication enabled.</p>
+      </section>
+    </div>
+
+  </div>
+
+  <script src="/static/js/script.js"></script>
+</body>
+</html>
